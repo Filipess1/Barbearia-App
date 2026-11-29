@@ -10,7 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from sqlalchemy import create_engine, text
 
-from licencas import CATALOGO_APPS, renderizar_painel_admin_licencas, validar_licenca
+from licencas import CATALOGO_APPS, validar_licenca
 
 st.set_page_config(
     page_title="Barbearia Clássica — Atendimento, Horários & Cortes",
@@ -116,8 +116,6 @@ def _resolver_licenca_barbearia() -> dict:
             if st.button("Ativar / Verificar Licença", type="primary", use_container_width=True):
                 st.session_state["barb_licenca_chave"] = nova_chave.strip().upper()
                 st.rerun()
-            with st.expander("💼 Painel do Proprietário (SaaS) — Renovar / Gerar Licenças", expanded=False):
-                renderizar_painel_admin_licencas(APP_KEY, "barb_blk")
         st.stop()
     return res_lic
 
@@ -752,20 +750,3 @@ bridge_script = f"""
 html_content = _carregar_html_inline()
 html_content = html_content.replace("<head>", "<head>" + bridge_script, 1)
 components.html(html_content, height=920, scrolling=True)
-
-with st.expander("💼 Administração SaaS — Trocar Chave de Licença ou Gerenciar Clientes", expanded=False):
-    c_lic1, c_lic2 = st.columns([3, 1])
-    with c_lic1:
-        nova_ch = st.text_input(
-            f"Licença Ativa: {LICENCA_OBJ.get('chave')} ({LICENCA_OBJ.get('cliente_nome')})",
-            value=LICENCA_OBJ.get("chave", ""),
-            key="barb_troca_lic_input",
-        )
-    with c_lic2:
-        st.write("")
-        st.write("")
-        if st.button("Aplicar Licença", use_container_width=True, key="btn_barb_trocar_lic"):
-            st.session_state["barb_licenca_chave"] = nova_ch.strip().upper()
-            st.rerun()
-    st.divider()
-    renderizar_painel_admin_licencas(APP_KEY, "barb_rodape")
