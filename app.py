@@ -22,8 +22,8 @@ st.set_page_config(
 
 def _obter_urls_apps_keepalive() -> list:
     padrao = [
-        "https://distribuidora-bebidas.streamlit.app",
-        "https://deposito-alimentos.streamlit.app",
+        "https://distribuidora-bebidas-xdkkyvdvxngynpdojccjbf.streamlit.app",
+        "https://deposito-alimentos-wlu6uarcxstmggedvso7nw.streamlit.app",
         "https://barbearia-app-ofyes8wqi9x5ucnptk5c39.streamlit.app",
         "https://safe-training-monitor-stm.streamlit.app",
         "https://safe-training-monitor.streamlit.app",
