@@ -19,6 +19,19 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+st.markdown("""
+    <style>
+        #MainMenu, header, footer, [data-testid="stHeader"], [data-testid="stToolbar"],
+        [data-testid="stDecoration"], [data-testid="stStatusWidget"], .stAppDeployButton,
+        div[class*="viewerBadge"], div[class*="profileContainer"],
+        a[href*="github.com"], a[href*="streamlit.io/cloud"] {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
 
 def _obter_urls_apps_keepalive() -> list:
     padrao = [
