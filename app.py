@@ -328,11 +328,21 @@ st.markdown("""
             display: none !important;
             height: 0 !important;
         }
-        html, body, .stApp, [data-testid="stAppViewContainer"], .main {
+        html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
             max-width: 100vw !important;
-            overflow-x: hidden !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            overflow: hidden !important;
             margin: 0 !important;
             padding: 0 !important;
+        }
+        [data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
+            display: none !important;
+            height: 0 !important;
+        }
+        [data-testid="stVerticalBlock"] {
+            gap: 0 !important;
+            row-gap: 0 !important;
         }
         .block-container, [data-testid="stMainBlockContainer"] {
             padding: 0 !important;
@@ -351,7 +361,7 @@ st.markdown("""
             width: 100% !important;
             max-width: 100vw !important;
             height: 100dvh !important;
-            min-height: 100vh !important;
+            min-height: 0 !important;
             display: block !important;
         }
     </style>
